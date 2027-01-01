@@ -274,7 +274,7 @@ function miseru(n){
   $("#kuwashi").style.background=a.iro;$("#ira").src=`i/${a.id}.webp`;const s=$("#sha");s.src=`p/${a.id}.jpg`;s.alt=a.na+"の写真";
   $("#na").textContent=a.na;$("#naki").textContent=a.naki;$("#oyabun").textContent=a.oya;
   $("#bun").innerHTML=$("#b_dare svg").outerHTML+a.bun.join("<br>");
-  narasu("na_"+a.id);
+  narasu("na_"+a.id);nama("se_"+a.id).catch(()=>{});
   const deru=()=>{iraT=setTimeout(()=>{if(D[ko]===a)e.classList.remove("ira")},Math.max(0,650-(performance.now()-now)))};
   (s.decode?s.decode():Promise.resolve()).then(deru,()=>{if(D[ko]===a&&s.complete&&s.naturalWidth)deru()});
   for(const k of[ko+1,ko-1])new Image().src=`p/${D[(k+D.length)%D.length].id}.jpg`;
