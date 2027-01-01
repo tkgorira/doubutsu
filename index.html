@@ -28,13 +28,13 @@ img{display:block;pointer-events:none;-webkit-user-drag:none}
 .men{position:fixed;inset:0;padding:max(10px,env(safe-area-inset-top)) max(10px,env(safe-area-inset-right)) max(10px,env(safe-area-inset-bottom)) max(10px,env(safe-area-inset-left));display:flex;flex-direction:column;gap:10px}
 
 /* さいしょの がめん */
-#narabi{flex:1;min-height:0;display:grid;gap:10px;grid-template:repeat(4,minmax(0,1fr))/repeat(3,minmax(0,1fr))}
+#narabi{flex:1;min-height:0;display:grid;gap:10px;grid-template:repeat(5,minmax(0,1fr))/repeat(4,minmax(0,1fr))}
 .fuda{border-radius:26px;display:grid;place-items:center;overflow:hidden;position:relative;container-type:size}
 .fuda img{width:min(98cqw,98cqh);height:min(98cqw,98cqh);transition:transform .18s}
 .fuda:active img{transform:scale(1.14) rotate(-5deg)}
 #shita{display:flex;gap:10px;height:clamp(58px,10vh,84px);flex:none}
-.asobi{flex:1;border-radius:22px;background:var(--shiro);font-weight:900;font-size:clamp(14px,3.9vw,22px);line-height:1.25;display:flex;align-items:center;justify-content:center;gap:8px}
-.asobi img{width:38px;height:38px}
+.asobi{flex:1;border-radius:22px;background:var(--shiro);font-weight:900;font-size:clamp(13px,3.6vw,21px);line-height:1.2;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px}
+.asobi img,.asobi svg{width:34px;height:34px}
 .oya{flex:none;width:64px;border-radius:22px;background:#ffffff8c;font-size:11px;line-height:1.3;position:relative;overflow:hidden}
 .oya::before{content:"";position:absolute;inset:auto 0 0 0;height:0;background:#ffffffd9}
 .oya.osu::before{height:100%;transition:height 1.2s linear}
@@ -84,19 +84,34 @@ img{display:block;pointer-events:none;-webkit-user-drag:none}
 @keyframes iya{25%,75%{transform:translateX(-5%)}50%{transform:translateX(5%)}}
 .tama{position:fixed;width:26px;height:26px;border-radius:50%;pointer-events:none;z-index:5}
 @media (orientation:landscape){
- #narabi{grid-template:repeat(3,minmax(0,1fr))/repeat(4,minmax(0,1fr))}
+ #narabi{grid-template:repeat(4,minmax(0,1fr))/repeat(5,minmax(0,1fr))}
  #erabi{grid-auto-flow:column;grid-auto-rows:auto;grid-auto-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr)}
  #kuwashi{display:grid;grid-template:minmax(0,1fr) auto/minmax(0,1.25fr) minmax(0,1fr)}
  #kuwashi #e{grid-row:1/3}
  #moji{align-self:center}
  #na{font-size:clamp(34px,8vw,92px)}#bun{font-size:clamp(15px,2.3vw,26px)}
  #naki{font-size:clamp(26px,5vw,56px)}
- .asobi{font-size:clamp(14px,2.2vw,22px)}
+ .asobi{flex-direction:row;gap:8px;font-size:clamp(14px,2.2vw,22px)}
 }
-@media (orientation:landscape) and (max-height:430px){.maru{width:60px;height:60px}.maru svg{width:32px;height:32px}#shita{height:50px}#oyabun{font-size:11px}.koto{font-size:30px}}
+@media (orientation:landscape) and (max-height:430px){#narabi{grid-template:repeat(3,minmax(0,1fr))/repeat(7,minmax(0,1fr))}.maru{width:60px;height:60px}.maru svg{width:32px;height:32px}#shita{height:50px}#oyabun{font-size:11px}.koto{font-size:30px}}
 
-@media (max-width:359px){#bun{font-size:15.5px;padding:6px 10px}#oyabun{font-size:12px}.asobi{font-size:12.5px;gap:5px}.asobi img,.asobi svg{width:28px;height:28px}.oya{width:58px;font-size:10px}}
+@media (max-width:359px){#bun{font-size:15.5px;padding:6px 10px}#oyabun{font-size:12px}.asobi{font-size:12px}.asobi img,.asobi svg{width:28px;height:28px}.oya{width:58px;font-size:10px}}
 .asobi span{white-space:nowrap}
+
+/* パズル */
+#pazuru{background:#9fd8b4}
+#ban{flex:1;min-height:0;position:relative;width:100%}
+#ban>*{position:absolute;left:0;top:0;will-change:transform}
+.ana{filter:brightness(0);opacity:.24}
+.usui{opacity:.28;border-radius:18px;background-size:100% 100%}
+.koma{z-index:2;transition:transform .28s cubic-bezier(.3,1.3,.6,1);background-repeat:no-repeat}
+.koma img{width:100%;height:100%}
+.koma.sha{border-radius:12px;box-shadow:0 0 0 4px var(--shiro)}
+.koma.motsu{z-index:4;transition:none;filter:drop-shadow(0 10px 10px #0004)}
+.koma.hai{z-index:1}
+#ban.dekita .koma.sha{border-radius:0;box-shadow:none}
+.ana.yobu,.koma.yobu{animation:yobu .5s 2}
+@keyframes yobu{50%{opacity:.6}}
 
 /* おうちのひと */
 #heya{background:var(--shiro);z-index:10;display:block;overflow-y:auto;touch-action:pan-y;font-size:16px;-webkit-overflow-scrolling:touch}
@@ -127,8 +142,9 @@ img{display:block;pointer-events:none;-webkit-user-drag:none}
 <main class="men" id="saisho">
  <div id="narabi"></div>
  <div id="shita">
-  <button class="asobi" id="b_baa"><img src="i/te.webp" alt=""><span>いないいない<br>ばあ</span></button>
-  <button class="asobi" id="b_dare"><svg viewBox="0 0 24 24" width="32" height="32" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.5v5h3.5L13 19V5L7.5 9.5z" fill="currentColor"/><path d="M16.5 9a4.5 4.5 0 0 1 0 6M19 6.5a8 8 0 0 1 0 11"/></svg><span>だれの<br>こえ？</span></button>
+  <button class="asobi" id="b_baa"><img src="i/te.webp" alt=""><span>ばあ！</span></button>
+  <button class="asobi" id="b_dare"><svg viewBox="0 0 24 24" width="32" height="32" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.5v5h3.5L13 19V5L7.5 9.5z" fill="currentColor"/><path d="M16.5 9a4.5 4.5 0 0 1 0 6M19 6.5a8 8 0 0 1 0 11"/></svg><span>だれの こえ</span></button>
+  <button class="asobi" id="b_pazuru"><svg viewBox="0 0 24 24" width="32" height="32" fill="currentColor" aria-hidden="true"><path d="M4 7h4.3a2.6 2.6 0 1 1 5.1 0H18v4.6a2.6 2.6 0 1 1 0 5.1V21H4v-4.3a2.6 2.6 0 1 0 0-5.1z"/></svg><span>パズル</span></button>
   <button class="oya" data-oya aria-label="おうちの人の設定（長押し）"><span>おうちの人<br>ながおし</span></button>
  </div>
 </main>
@@ -138,7 +154,7 @@ img{display:block;pointer-events:none;-webkit-user-drag:none}
  <div id="moji"><div id="na"></div><button id="bun"></button><div id="oyabun"></div></div>
  <div id="ugoki">
   <button class="maru" id="mae" aria-label="まえの どうぶつ"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button>
-  <button class="maru modoru" aria-label="さいしょに もどる"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 3 2.5 11.2c-.7.6-.3 1.8.7 1.8H5v6.5c0 .8.7 1.5 1.5 1.5H10v-6h4v6h3.5c.8 0 1.5-.7 1.5-1.5V13h1.8c1 0 1.4-1.200.7-1.800z"/></svg></button>
+  <button class="maru modoru" aria-label="さいしょに もどる"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 3 2.5 11.2c-.7.6-.3 1.8.7 1.8H5v6.5c0 .8.7 1.5 1.5 1.5H10v-6h4v6h3.5c.8 0 1.5-.7 1.5-1.5V13h1.8c1 0 1.4-1.2.7-1.8z"/></svg></button>
   <button class="maru" id="tsugi" aria-label="つぎの どうぶつ"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></button>
  </div>
 </section>
@@ -153,6 +169,12 @@ img{display:block;pointer-events:none;-webkit-user-drag:none}
  <div class="koto" id="darekoto"></div>
  <div id="erabi"></div>
  <div style="display:flex;justify-content:center;gap:24px;flex:none"><button class="maru modoru" aria-label="さいしょに もどる"></button><button class="maru" id="mouikkai" aria-label="もういちど きく"></button></div>
+</section>
+
+<section class="men" id="pazuru" hidden>
+ <div class="koto" id="pazukoto"></div>
+ <div id="ban"></div>
+ <div style="display:flex;justify-content:center;gap:24px;flex:none"><button class="maru modoru" aria-label="さいしょに もどる"></button><button class="maru" id="kirikae"></button></div>
 </section>
 
 <section class="men" id="owari" hidden>
@@ -188,7 +210,7 @@ img{display:block;pointer-events:none;-webkit-user-drag:none}
 
 <script>
 "use strict";
-const D=[{"id": "inu", "na": "いぬ", "iro": "#ffd98a", "naki": "ワンワン", "bun": ["はなが とっても いいよ。", "においで なんでも わかっちゃう。"], "oya": "嗅覚は人の数千〜数万倍ともいわれます。写真は柴犬です。", "pho": {"t": "Taka Shiba", "by": "Takashiba", "lic": "Public domain", "url": "https://commons.wikimedia.org/wiki/File:Taka_Shiba.jpg", "lu": ""}, "snd": {"t": "Barking of a dog 2", "by": "Amada44", "lic": "CC BY-SA 3.0", "url": "https://commons.wikimedia.org/wiki/File:Barking_of_a_dog_2.ogg", "lu": "https://creativecommons.org/licenses/by-sa/3.0"}}, {"id": "neko", "na": "ねこ", "iro": "#ffc4a3", "naki": "ニャーン", "bun": ["つめを だしたり しまったり。", "たくさん ねるのが だいすき。"], "oya": "爪をしまっておけるので、いつも鋭いまま。足音も静かです。", "pho": {"t": "Cat November 2010-1a", "by": "Alvesgaspar", "lic": "CC BY-SA 3.0", "url": "https://commons.wikimedia.org/wiki/File:Cat_November_2010-1a.jpg", "lu": "https://creativecommons.org/licenses/by-sa/3.0"}, "snd": {"t": "Felis silvestris catus meows", "by": "Tobias Puderer", "lic": "CC BY-SA 3.0", "url": "https://commons.wikimedia.org/wiki/File:Felis_silvestris_catus_meows.ogg", "lu": "https://creativecommons.org/licenses/by-sa/3.0"}}, {"id": "ushi", "na": "うし", "iro": "#bfe3a5", "naki": "モー", "bun": ["くさを もぐもぐ。", "いちど のみこんで また もぐもぐ。"], "oya": "胃が4つあり、飲み込んだ草を口に戻してかみ直します（反すう）。", "pho": {"t": "Cow female black white", "by": "Keith Weller/USDA", "lic": "Public domain", "url": "https://commons.wikimedia.org/wiki/File:Cow_female_black_white.jpg", "lu": ""}, "snd": {"t": "Single Cow Moo", "by": "MichaeltheFox8621", "lic": "CC BY-SA 4.0", "url": "https://commons.wikimedia.org/wiki/File:Single_Cow_Moo.ogg", "lu": "https://creativecommons.org/licenses/by-sa/4.0"}}, {"id": "buta", "na": "ぶた", "iro": "#ffc6d6", "naki": "ブーブー", "bun": ["はなで つちを ほりほり。", "おいしいものを みつけるよ。"], "oya": "鼻がとてもよく、土の中のトリュフ探しでも活躍します。", "pho": {"t": "Pig farm Vampula 1", "by": "kallerna", "lic": "CC BY-SA 4.0", "url": "https://commons.wikimedia.org/wiki/File:Pig_farm_Vampula_1.jpg", "lu": "https://creativecommons.org/licenses/by-sa/4.0"}, "snd": {"t": "A pig grunting, grumbling and falling asleep (France, Limousin)", "by": "felix.blume (freesound.org)", "lic": "CC0", "url": "https://freesound.org/people/felix.blume/sounds/158746/", "lu": ""}}, {"id": "hitsuji", "na": "ひつじ", "iro": "#c9e6ee", "naki": "メェー", "bun": ["けが もこもこ あったかい。", "みんなで いっしょに いるよ。"], "oya": "縮れた毛は羊毛（ウール）になります。群れで暮らします。", "pho": {"t": "Flock of sheep", "by": "Keith Weller", "lic": "Public domain", "url": "https://commons.wikimedia.org/wiki/File:Flock_of_sheep.jpg", "lu": ""}, "snd": {"t": "Sheep bleating", "by": "earthcalling", "lic": "Public domain", "url": "https://commons.wikimedia.org/wiki/File:Sheep_bleating.ogg", "lu": ""}}, {"id": "uma", "na": "うま", "iro": "#e6c7a8", "naki": "ヒヒーン", "bun": ["はしるのが とっても はやいよ。", "たったまま ねむれるよ。"], "oya": "競走馬は時速60km以上。目が横にあり、ほぼ後ろまで見えます。", "pho": {"t": "Biandintz eta zaldiak - modified2", "by": "Mikel Ortega from Errenteria", "lic": "CC BY-SA 2.0", "url": "https://commons.wikimedia.org/wiki/File:Biandintz_eta_zaldiak_-_modified2.jpg", "lu": "https://creativecommons.org/licenses/by-sa/2.0"}, "snd": {"t": "Wiehern", "by": "Hü.", "lic": "Public domain", "url": "https://commons.wikimedia.org/wiki/File:Wiehern.ogg", "lu": ""}}, {"id": "niwatori", "na": "にわとり", "iro": "#ffe27a", "naki": "コケコッコー", "bun": ["あたまに あかい とさか。", "コケコッコーって なくのは おとうさん。"], "oya": "「コケコッコー」と鳴くのはおもに雄。写真は左が雄、右が雌です。", "pho": {"t": "Male and female chicken sitting together", "by": "Andrei Niemimäki from Turku, Finland", "lic": "CC BY-SA 2.0", "url": "https://commons.wikimedia.org/wiki/File:Male_and_female_chicken_sitting_together.jpg", "lu": "https://creativecommons.org/licenses/by-sa/2.0"}, "snd": {"t": "Rooster crowing", "by": "Filo gèn'", "lic": "CC BY-SA 4.0", "url": "https://commons.wikimedia.org/wiki/File:Rooster_crowing.ogg", "lu": "https://creativecommons.org/licenses/by-sa/4.0"}}, {"id": "kamo", "na": "かも", "iro": "#a9dcd0", "naki": "ガーガー", "bun": ["みずの うえを すーいすい。", "あしに みずかきが あるよ。"], "oya": "マガモです。アヒルは、マガモを人が飼いならした鳥です。", "pho": {"t": "Male mallard duck 2", "by": "Acarpentier", "lic": "CC BY 3.0", "url": "https://commons.wikimedia.org/wiki/File:Male_mallard_duck_2.jpg", "lu": "https://creativecommons.org/licenses/by/3.0"}, "snd": {"t": "Anas platyrhynchos - Mallard XC112828", "by": "Jonathon Jongsma", "lic": "CC BY-SA 3.0", "url": "https://commons.wikimedia.org/wiki/File:Anas_platyrhynchos_-_Mallard_XC112828.mp3", "lu": "https://creativecommons.org/licenses/by-sa/3.0"}}, {"id": "kaeru", "na": "かえる", "iro": "#cdec8c", "naki": "ケロケロ", "bun": ["ゆびさきが ぺたぺた くっつくよ。", "からだの いろも かわるよ。"], "oya": "写真はニホンアマガエル。指先の吸盤で窓ガラスにも張りつきます。", "pho": {"t": "Tree frog2", "by": "池田正樹 (talk)masaki ikeda", "lic": "Public domain", "url": "https://commons.wikimedia.org/wiki/File:Tree_frog2.jpg", "lu": ""}, "snd": {"t": "Single Frog Croak", "by": "MichaeltheFox8621", "lic": "CC BY-SA 4.0", "url": "https://commons.wikimedia.org/wiki/File:Single_Frog_Croak.oga", "lu": "https://creativecommons.org/licenses/by-sa/4.0"}}, {"id": "lion", "na": "らいおん", "iro": "#ffcf70", "naki": "ガオー", "bun": ["たてがみが ふさふさ。", "かぞくで いっしょに くらすよ。"], "oya": "たてがみがあるのは雄。「プライド」という群れで暮らします。", "pho": {"t": "020 The lion king Snyggve in the Serengeti National Park Photo by Giles Laurent", "by": "Giles Laurent", "lic": "CC BY-SA 4.0", "url": "https://commons.wikimedia.org/wiki/File:020_The_lion_king_Snyggve_in_the_Serengeti_National_Park_Photo_by_Giles_Laurent.jpg", "lu": "https://creativecommons.org/licenses/by-sa/4.0"}, "snd": {"t": "Lion raring-sound1TamilNadu178", "by": "த*உழவன்", "lic": "Public domain", "url": "https://commons.wikimedia.org/wiki/File:Lion_raring-sound1TamilNadu178.ogg", "lu": ""}}, {"id": "zou", "na": "ぞう", "iro": "#c7cfee", "naki": "パオーン", "bun": ["ながい はなで なんでも つかむよ。", "りくで いちばん おおきいよ。"], "oya": "今いる陸の動物で最大。人に聞こえない低い声でも話します。", "pho": {"t": "178 Male African bush elephant in Etosha National Park Photo by Giles Laurent", "by": "Giles Laurent", "lic": "CC BY-SA 4.0", "url": "https://commons.wikimedia.org/wiki/File:178_Male_African_bush_elephant_in_Etosha_National_Park_Photo_by_Giles_Laurent.jpg", "lu": "https://creativecommons.org/licenses/by-sa/4.0"}, "snd": {"t": "Elephant voice - trumpeting", "by": "தகவலுழவன்", "lic": "CC0", "url": "https://commons.wikimedia.org/wiki/File:Elephant_voice_-_trumpeting.ogg", "lu": "http://creativecommons.org/publicdomain/zero/1.0/deed.en"}}, {"id": "fukurou", "na": "ふくろう", "iro": "#d9c3ea", "naki": "ホーホー", "bun": ["よるに おきて とぶ とりだよ。", "まっくらでも へっちゃら。"], "oya": "写真と声はモリフクロウ。ネズミやカエルなどを食べます。", "pho": {"t": "Strix aluco 3 (Martin Mecnarowski)", "by": "Martin Mecnarowski", "lic": "CC BY-SA 3.0", "url": "https://commons.wikimedia.org/wiki/File:Strix_aluco_3_(Martin_Mecnarowski).jpg", "lu": "http://creativecommons.org/licenses/by-sa/3.0/"}, "snd": {"t": "Strix aluco male", "by": "Vianney Bajart", "lic": "CC BY-SA 4.0", "url": "https://commons.wikimedia.org/wiki/File:Strix_aluco_male.oga", "lu": "https://creativecommons.org/licenses/by-sa/4.0"}}];
+const D=[{"id": "inu", "na": "いぬ", "iro": "#ffd98a", "naki": "ワンワン", "bun": ["はなが とっても いいよ。", "においで なんでも わかっちゃう。"], "oya": "嗅覚は人の数千〜数万倍ともいわれます。写真は柴犬です。", "w": 1100, "h": 784, "pho": {"t": "Taka Shiba", "by": "Takashiba", "lic": "Public domain", "url": "https://commons.wikimedia.org/wiki/File:Taka_Shiba.jpg", "lu": ""}, "snd": {"t": "Barking of a dog 2", "by": "Amada44", "lic": "CC BY-SA 3.0", "url": "https://commons.wikimedia.org/wiki/File:Barking_of_a_dog_2.ogg", "lu": "https://creativecommons.org/licenses/by-sa/3.0"}}, {"id": "neko", "na": "ねこ", "iro": "#ffc4a3", "naki": "ニャーン", "bun": ["つめを だしたり しまったり。", "たくさん ねるのが だいすき。"], "oya": "爪をしまっておけるので、いつも鋭いまま。足音も静かです。", "w": 823, "h": 1000, "pho": {"t": "Cat November 2010-1a", "by": "Alvesgaspar", "lic": "CC BY-SA 3.0", "url": "https://commons.wikimedia.org/wiki/File:Cat_November_2010-1a.jpg", "lu": "https://creativecommons.org/licenses/by-sa/3.0"}, "snd": {"t": "Felis silvestris catus meows", "by": "Tobias Puderer", "lic": "CC BY-SA 3.0", "url": "https://commons.wikimedia.org/wiki/File:Felis_silvestris_catus_meows.ogg", "lu": "https://creativecommons.org/licenses/by-sa/3.0"}}, {"id": "niwatori", "na": "にわとり", "iro": "#ffe27a", "naki": "コケコッコー", "bun": ["あたまに あかい とさか。", "コケコッコーって なくのは おとうさん。"], "oya": "「コケコッコー」と鳴くのはおもに雄。写真は左が雄、右が雌です。", "w": 913, "h": 1000, "pho": {"t": "Male and female chicken sitting together", "by": "Andrei Niemimäki from Turku, Finland", "lic": "CC BY-SA 2.0", "url": "https://commons.wikimedia.org/wiki/File:Male_and_female_chicken_sitting_together.jpg", "lu": "https://creativecommons.org/licenses/by-sa/2.0"}, "snd": {"t": "Rooster crowing", "by": "Filo gèn'", "lic": "CC BY-SA 4.0", "url": "https://commons.wikimedia.org/wiki/File:Rooster_crowing.ogg", "lu": "https://creativecommons.org/licenses/by-sa/4.0"}}, {"id": "ushi", "na": "うし", "iro": "#bfe3a5", "naki": "モー", "bun": ["くさを もぐもぐ。", "いちど のみこんで また もぐもぐ。"], "oya": "胃が4つあり、飲み込んだ草を口に戻してかみ直します（反すう）。", "w": 1100, "h": 816, "pho": {"t": "Cow female black white", "by": "Keith Weller/USDA", "lic": "Public domain", "url": "https://commons.wikimedia.org/wiki/File:Cow_female_black_white.jpg", "lu": ""}, "snd": {"t": "Single Cow Moo", "by": "MichaeltheFox8621", "lic": "CC BY-SA 4.0", "url": "https://commons.wikimedia.org/wiki/File:Single_Cow_Moo.ogg", "lu": "https://creativecommons.org/licenses/by-sa/4.0"}}, {"id": "buta", "na": "ぶた", "iro": "#ffc6d6", "naki": "ブーブー", "bun": ["はなで つちを ほりほり。", "おいしいものを みつけるよ。"], "oya": "鼻がとてもよく、土の中のトリュフ探しでも活躍します。", "w": 794, "h": 682, "pho": {"t": "Pig farm Vampula 1", "by": "kallerna", "lic": "CC BY-SA 4.0", "url": "https://commons.wikimedia.org/wiki/File:Pig_farm_Vampula_1.jpg", "lu": "https://creativecommons.org/licenses/by-sa/4.0"}, "snd": {"t": "A pig grunting, grumbling and falling asleep (France, Limousin)", "by": "felix.blume (freesound.org)", "lic": "CC0", "url": "https://freesound.org/people/felix.blume/sounds/158746/", "lu": ""}}, {"id": "hitsuji", "na": "ひつじ", "iro": "#c9e6ee", "naki": "メェー", "bun": ["けが もこもこ あったかい。", "みんなで いっしょに いるよ。"], "oya": "縮れた毛は羊毛（ウール）になります。群れで暮らします。", "w": 996, "h": 1000, "pho": {"t": "Flock of sheep", "by": "Keith Weller", "lic": "Public domain", "url": "https://commons.wikimedia.org/wiki/File:Flock_of_sheep.jpg", "lu": ""}, "snd": {"t": "Sheep bleating", "by": "earthcalling", "lic": "Public domain", "url": "https://commons.wikimedia.org/wiki/File:Sheep_bleating.ogg", "lu": ""}}, {"id": "yagi", "na": "やぎ", "iro": "#dfe3a0", "naki": "メェ〜", "bun": ["たかい ところが だいすき。", "がけも ひょいひょい のぼるよ。"], "oya": "ひとみが横長で、周りを広く見張れます。かたい草もよく食べます。", "w": 947, "h": 1000, "pho": {"t": "Hausziege 04", "by": "Kuebi = Armin Kübelbeck", "lic": "CC BY-SA 3.0", "url": "https://commons.wikimedia.org/wiki/File:Hausziege_04.jpg", "lu": "https://creativecommons.org/licenses/by-sa/3.0"}, "snd": {"t": "Herd of goats bleating", "by": "stephan", "lic": "Public domain", "url": "https://commons.wikimedia.org/wiki/File:Herd_of_goats_bleating.ogg", "lu": ""}}, {"id": "uma", "na": "うま", "iro": "#e6c7a8", "naki": "ヒヒーン", "bun": ["はしるのが とっても はやいよ。", "たったまま ねむれるよ。"], "oya": "競走馬は時速60km以上。目が横にあり、ほぼ後ろまで見えます。", "w": 845, "h": 887, "pho": {"t": "Biandintz eta zaldiak - modified2", "by": "Mikel Ortega from Errenteria", "lic": "CC BY-SA 2.0", "url": "https://commons.wikimedia.org/wiki/File:Biandintz_eta_zaldiak_-_modified2.jpg", "lu": "https://creativecommons.org/licenses/by-sa/2.0"}, "snd": {"t": "Wiehern", "by": "Hü.", "lic": "Public domain", "url": "https://commons.wikimedia.org/wiki/File:Wiehern.ogg", "lu": ""}}, {"id": "kaeru", "na": "かえる", "iro": "#cdec8c", "naki": "ケロケロ", "bun": ["ゆびさきが ぺたぺた くっつくよ。", "からだの いろも かわるよ。"], "oya": "写真はニホンアマガエル。指先の吸盤で窓ガラスにも張りつきます。", "w": 767, "h": 1000, "pho": {"t": "Tree frog2", "by": "池田正樹 (talk)masaki ikeda", "lic": "Public domain", "url": "https://commons.wikimedia.org/wiki/File:Tree_frog2.jpg", "lu": ""}, "snd": {"t": "Single Frog Croak", "by": "MichaeltheFox8621", "lic": "CC BY-SA 4.0", "url": "https://commons.wikimedia.org/wiki/File:Single_Frog_Croak.oga", "lu": "https://creativecommons.org/licenses/by-sa/4.0"}}, {"id": "kamo", "na": "かも", "iro": "#a9dcd0", "naki": "ガーガー", "bun": ["みずの うえを すーいすい。", "あしに みずかきが あるよ。"], "oya": "マガモです。アヒルは、マガモを人が飼いならした鳥です。", "w": 1088, "h": 857, "pho": {"t": "Male mallard duck 2", "by": "Acarpentier", "lic": "CC BY 3.0", "url": "https://commons.wikimedia.org/wiki/File:Male_mallard_duck_2.jpg", "lu": "https://creativecommons.org/licenses/by/3.0"}, "snd": {"t": "Anas platyrhynchos - Mallard XC112828", "by": "Jonathon Jongsma", "lic": "CC BY-SA 3.0", "url": "https://commons.wikimedia.org/wiki/File:Anas_platyrhynchos_-_Mallard_XC112828.mp3", "lu": "https://creativecommons.org/licenses/by-sa/3.0"}}, {"id": "penguin", "na": "ぺんぎん", "iro": "#b5e0f2", "naki": "クワァー", "bun": ["よちよち あるく とりだよ。", "うみの なかでは すーいすい。"], "oya": "写真と声はケープペンギン。つばさは泳ぐためのひれになっています。", "w": 918, "h": 1000, "pho": {"t": "Wikimania 2018, Cape Town ( 1050602), crop", "by": "Matti Blume", "lic": "CC BY-SA 4.0", "url": "https://commons.wikimedia.org/wiki/File:Wikimania_2018,_Cape_Town_(_1050602),_crop.jpg", "lu": "https://creativecommons.org/licenses/by-sa/4.0"}, "snd": {"t": "Vocal-individuality-cues-in-the-African-penguin-(Spheniscus-demersus)-a-source-filter-theory-srep17255-s2", "by": "Favaro L, Gamba M, Alfieri C, Pessani D, McElligott A", "lic": "CC BY 4.0", "url": "https://commons.wikimedia.org/wiki/File:Vocal-individuality-cues-in-the-African-penguin-(Spheniscus-demersus)-a-source-filter-theory-srep17255-s2.oga", "lu": "https://creativecommons.org/licenses/by/4.0"}}, {"id": "zou", "na": "ぞう", "iro": "#c7cfee", "naki": "パオーン", "bun": ["ながい はなで なんでも つかむよ。", "りくで いちばん おおきいよ。"], "oya": "今いる陸の動物で最大。人に聞こえない低い声でも話します。", "w": 1100, "h": 797, "pho": {"t": "178 Male African bush elephant in Etosha National Park Photo by Giles Laurent", "by": "Giles Laurent", "lic": "CC BY-SA 4.0", "url": "https://commons.wikimedia.org/wiki/File:178_Male_African_bush_elephant_in_Etosha_National_Park_Photo_by_Giles_Laurent.jpg", "lu": "https://creativecommons.org/licenses/by-sa/4.0"}, "snd": {"t": "Elephant voice - trumpeting", "by": "தகவலுழவன்", "lic": "CC0", "url": "https://commons.wikimedia.org/wiki/File:Elephant_voice_-_trumpeting.ogg", "lu": "http://creativecommons.org/publicdomain/zero/1.0/deed.en"}}, {"id": "lion", "na": "らいおん", "iro": "#ffcf70", "naki": "ガオー", "bun": ["たてがみが ふさふさ。", "かぞくで いっしょに くらすよ。"], "oya": "たてがみがあるのは雄。「プライド」という群れで暮らします。", "w": 1024, "h": 812, "pho": {"t": "020 The lion king Snyggve in the Serengeti National Park Photo by Giles Laurent", "by": "Giles Laurent", "lic": "CC BY-SA 4.0", "url": "https://commons.wikimedia.org/wiki/File:020_The_lion_king_Snyggve_in_the_Serengeti_National_Park_Photo_by_Giles_Laurent.jpg", "lu": "https://creativecommons.org/licenses/by-sa/4.0"}, "snd": {"t": "Lion raring-sound1TamilNadu178", "by": "த*உழவன்", "lic": "Public domain", "url": "https://commons.wikimedia.org/wiki/File:Lion_raring-sound1TamilNadu178.ogg", "lu": ""}}, {"id": "tora", "na": "とら", "iro": "#ffb861", "naki": "ガオー", "bun": ["しまもよう かっこいい。", "くさに かくれるのが じょうず。"], "oya": "しま模様は、草むらで体の形を分かりにくくします。", "w": 1100, "h": 652, "pho": {"t": "Bengal tiger (Panthera tigris tigris) female 3 crop", "by": "Charles J. Sharp", "lic": "CC BY-SA 4.0", "url": "https://commons.wikimedia.org/wiki/File:Bengal_tiger_(Panthera_tigris_tigris)_female_3_crop.jpg", "lu": "https://creativecommons.org/licenses/by-sa/4.0"}, "snd": {"t": "439280 schots angry-tiger", "by": "schots", "lic": "CC0", "url": "https://commons.wikimedia.org/wiki/File:439280_schots_angry-tiger.wav", "lu": "http://creativecommons.org/publicdomain/zero/1.0/deed.en"}}, {"id": "ookami", "na": "おおかみ", "iro": "#c3cbd3", "naki": "ワオーン", "bun": ["かぞくで いっしょに くらすよ。", "ワオーンって おはなし するよ。"], "oya": "群れは両親と子どもたちの家族。遠ぼえで仲間と連絡します。", "w": 1088, "h": 942, "pho": {"t": "Eurasian wolf 2", "by": "Mas3cf", "lic": "CC BY-SA 4.0", "url": "https://commons.wikimedia.org/wiki/File:Eurasian_wolf_2.jpg", "lu": "https://creativecommons.org/licenses/by-sa/4.0"}, "snd": {"t": "Wolf howls", "by": "不明", "lic": "Public domain", "url": "https://commons.wikimedia.org/wiki/File:Wolf_howls.ogg", "lu": ""}}, {"id": "fukurou", "na": "ふくろう", "iro": "#d9c3ea", "naki": "ホーホー", "bun": ["よるに おきて とぶ とりだよ。", "まっくらでも へっちゃら。"], "oya": "写真と声はモリフクロウ。ネズミやカエルなどを食べます。", "w": 558, "h": 704, "pho": {"t": "Strix aluco 3 (Martin Mecnarowski)", "by": "Martin Mecnarowski", "lic": "CC BY-SA 3.0", "url": "https://commons.wikimedia.org/wiki/File:Strix_aluco_3_(Martin_Mecnarowski).jpg", "lu": "http://creativecommons.org/licenses/by-sa/3.0/"}, "snd": {"t": "Strix aluco male", "by": "Vianney Bajart", "lic": "CC BY-SA 4.0", "url": "https://commons.wikimedia.org/wiki/File:Strix_aluco_male.oga", "lu": "https://creativecommons.org/licenses/by-sa/4.0"}}, {"id": "hachi", "na": "はち", "iro": "#ffd45c", "naki": "ブーン", "bun": ["おはなの みつを あつめるよ。", "あまい はちみつ できあがり。"], "oya": "写真はセイヨウミツバチ。足の丸いものは、集めた花粉です。", "w": 1100, "h": 914, "pho": {"t": "Apis mellifera Western honey bee", "by": "Andreas Trepte", "lic": "CC BY-SA 2.5", "url": "https://commons.wikimedia.org/wiki/File:Apis_mellifera_Western_honey_bee.jpg", "lu": "https://creativecommons.org/licenses/by-sa/2.5"}, "snd": {"t": "Bees in treetop", "by": "J.Zazvurek (freesound.org)", "lic": "CC BY", "url": "https://freesound.org/people/J.Zazvurek/sounds/73585/", "lu": ""}}];
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const IE=$("#ugoki .modoru").innerHTML;$$(".modoru").forEach(b=>b.innerHTML=IE);$("#mouikkai").innerHTML=$("#b_dare svg").outerHTML;
 const hozon=(k,v)=>{try{if(v===undefined)return localStorage.getItem("dz_"+k);localStorage.setItem("dz_"+k,v)}catch(e){return null}};
@@ -235,7 +257,7 @@ document.addEventListener("touchmove",e=>{if(!e.target.closest("#heya"))e.preven
 
 /* ---- がめん ---- */
 let men="saisho";
-function hiraku(m){tomeru();men=m;["saisho","kuwashi","baa","dare"].forEach(i=>$("#"+i).hidden=i!==m)}
+function hiraku(m){tomeru();men=m;["saisho","kuwashi","baa","dare","pazuru"].forEach(i=>$("#"+i).hidden=i!==m)}
 $$(".modoru").forEach(b=>sawaru(b,()=>hiraku("saisho")));
 /* もどるボタンで まちがって とじないように */
 history.replaceState(0,"");history.pushState(1,"");
@@ -305,10 +327,80 @@ sawaru($("#mouikkai"),()=>{if(!owatta)narasu("koe_"+kotae.id)});
 
 function tobasu(){
   if(!document.body.animate||matchMedia("(prefers-reduced-motion:reduce)").matches)return;
-  for(let i=0;i<16;i++){const t=document.createElement("i");t.className="tama";t.style.cssText=`left:50%;top:50%;background:${D[i%12].iro}`;document.body.append(t);
+  for(let i=0;i<16;i++){const t=document.createElement("i");t.className="tama";t.style.cssText=`left:50%;top:50%;background:${D[i%D.length].iro}`;document.body.append(t);
     const k=i/16*6.283,r=Math.min(innerWidth,innerHeight)*(.35+Math.random()*.25);
     t.animate([{transform:"scale(.3)"},{transform:`translate(${Math.cos(k)*r}px,${Math.sin(k)*r}px) scale(1.3)`,opacity:1,offset:.6},{transform:`translate(${Math.cos(k)*r*1.15}px,${Math.sin(k)*r+60}px) scale(.6)`,opacity:0}],{duration:1000,easing:"cubic-bezier(.2,.7,.4,1)"}).onfinish=()=>t.remove()}
 }
+
+/* ---- パズル ---- */
+const KAZU={kata:[1,1,2,2,3,3,4],sha:[2,2,4,4,6]};
+const KATA='<svg viewBox="0 0 24 24" fill="currentColor"><circle cx="7.5" cy="7.5" r="5"/><path d="M14 13h8v8h-8zM7 14l5 8H2z"/></svg>',SHA='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linejoin="round"><rect x="2.5" y="4.5" width="19" height="15" rx="2.5"/><path d="M4 18l6-7 4 4.5 2.5-2.5 4 5"/><circle cx="16" cy="9" r="1" fill="currentColor"/></svg>';
+let shu="kata",dan={kata:0,sha:0},koma=[],ana=[],pzA,pzD,pzT,oku=null;
+function masu(x,y,w,h,n,ra){ /* n個を いちばん大きく ならべる */
+  let b=null;for(let c=1;c<=n;c++){const l=Math.ceil(n/c),k=Math.min(w/c/ra,h/l);if(!b||k>b.k)b={k,c,l}}
+  return{s:b.k,p:i=>{const g=i/b.c|0,m=g===b.l-1?n-g*b.c:b.c;return[x+w/2+(i%b.c-(m-1)/2)*w/b.c,y+(g+.5)*h/b.l]}}
+}
+function pazuru(){
+  clearTimeout(pzT);const t=KAZU[shu],n=t[Math.min(dan[shu],t.length-1)];pzD=false;oku=null;
+  $("#pazukoto").textContent="どこかな？";$("#kirikae").innerHTML=shu==="kata"?SHA:KATA;$("#kirikae").setAttribute("aria-label",shu==="kata"?"しゃしんの パズルに かえる":"かたはめに かえる");
+  const b=$("#ban");b.className="";b.innerHTML="";koma=[];ana=[];
+  const tsukuru=(a,c)=>{const e=document.createElement("button");e.className="koma"+c;e.setAttribute("aria-label",a.na);const k={e,a,n:0,hai:false};hipparu(k);koma.push(k);b.append(e);return k};
+  if(shu==="kata"){
+    const l=[];while(l.length<n){const a=hiku();if(!l.includes(a))l.push(a)}
+    l.forEach(a=>{const h=document.createElement("img");h.className="ana";h.src=`i/${a.id}.webp`;h.alt="";ana.push(h);b.append(h)});
+    l.forEach(a=>{tsukuru(a,"").e.innerHTML=`<img src="i/${a.id}.webp" alt="">`});
+  }else{
+    pzA=hiku();const h=document.createElement("div");h.className="usui";h.style.backgroundImage=`url(p/${pzA.id}.jpg)`;ana.push(h);b.append(h);
+    for(let i=0;i<n;i++)tsukuru(pzA," sha").e.style.backgroundImage=`url(p/${pzA.id}.jpg)`;
+  }
+  const j=koma.map((_,i)=>i);do j.sort(()=>Math.random()-.5);while(n>1&&j.every((v,i)=>v===i));koma.forEach((k,i)=>k.j=j[i]);
+  haichi();narasu("doko");
+}
+function haichi(){
+  const b=$("#ban"),W=b.clientWidth,H=b.clientHeight,n=koma.length,yoko=W>H;if(!W||!n)return;
+  const A=yoko?[0,0,W*.56,H]:[0,0,W,H*.56],T=yoko?[W*.6,0,W*.4,H]:[0,H*.6,W,H*.4];
+  if(shu==="kata"){
+    const m=masu(...A,n,1),t=masu(...T,n,1),z=Math.min(m.s*.94,340),s=Math.min(1,t.s*.92/z);
+    koma.forEach((k,i)=>{[k.x,k.y]=m.p(i);[k.tx,k.ty]=t.p(k.j);k.w=k.h=z;k.s=s;const h=ana[i];h.style.width=h.style.height=z+"px";h.style.transform=`translate(${k.x-z/2}px,${k.y-z/2}px)`});
+  }else{
+    const ra=pzA.w/pzA.h,w=Math.min(A[2]-8,(A[3]-8)*ra),h=w/ra,c=n===2?(ra>=1?2:1):n===6&&ra>=1?3:2,l=n/c,pw=w/c,ph=h/l,x=A[2]/2-w/2,y=A[3]/2-h/2,t=masu(...T,n,pw/ph),s=Math.min(1,t.s*.88/ph);
+    Object.assign(ana[0].style,{width:w+"px",height:h+"px",transform:`translate(${x}px,${y}px)`});
+    koma.forEach((k,i)=>{k.w=pw;k.h=ph;k.s=s;k.x=x+(i%c+.5)*pw;k.y=y+((i/c|0)+.5)*ph;[k.tx,k.ty]=t.p(k.j);k.e.style.backgroundSize=`${w}px ${h}px`;k.e.style.backgroundPosition=`${-(i%c)*pw}px ${-(i/c|0)*ph}px`});
+  }
+  koma.forEach(k=>{k.e.style.width=k.w+"px";k.e.style.height=k.h+"px";if(oku!==k)oite(k)});
+}
+const ugokasu=(k,x,y,s)=>k.e.style.transform=`translate(${x-k.w/2}px,${y-k.h/2}px) scale(${s})`;
+const oite=k=>k.hai?ugokasu(k,k.x,k.y,1):ugokasu(k,k.tx,k.ty,k.s);
+function hipparu(k){
+  const e=k.e;let id=null,sx,sy,dx,dy,cx,cy,ugo;
+  e.addEventListener("pointerdown",v=>{v.preventDefault();okosu();if(k.hai||pzD||id!==null)return;
+    id=v.pointerId;oku=k;try{e.setPointerCapture(id)}catch(x){}const r=$("#ban").getBoundingClientRect();sx=v.clientX;sy=v.clientY;cx=k.tx;cy=k.ty;dx=cx-(sx-r.left);dy=cy-(sy-r.top);ugo=false;e.classList.add("motsu");ugokasu(k,cx,cy,Math.min(1,k.s*1.15))});
+  e.addEventListener("pointermove",v=>{if(v.pointerId!==id)return;if(!ugo&&Math.hypot(v.clientX-sx,v.clientY-sy)<10)return;ugo=true;
+    const r=$("#ban").getBoundingClientRect();cx=Math.max(0,Math.min(r.width,v.clientX-r.left+dx));cy=Math.max(0,Math.min(r.height,v.clientY-r.top+dy));ugokasu(k,cx,cy,1)});
+  const hanasu=v=>{if(v.pointerId!==id)return;id=null;oku=null;e.classList.remove("motsu");
+    if(ugo){if(Math.hypot(cx-k.x,cy-k.y)<Math.max(56,Math.min(k.w,k.h)*.6))hameru(k);else oite(k)}else{oite(k);if(v.type==="pointerup")tataku(k)}};
+  e.addEventListener("pointerup",hanasu);e.addEventListener("pointercancel",hanasu);e.addEventListener("lostpointercapture",hanasu);
+  e.addEventListener("click",v=>{if(v.detail===0&&!k.hai&&!pzD){okosu();tataku(k)}});
+}
+/* さわるだけでも あそべる: 3回で じぶんで はまる */
+function tataku(k){
+  if(++k.n>=3){hameru(k);return}
+  narasu("na_"+k.a.id);const h=ana[koma.indexOf(k)]||ana[0];h.classList.remove("yobu");void h.offsetWidth;h.classList.add("yobu");
+}
+function hameru(k){
+  if(k.hai)return;k.hai=true;k.e.classList.add("hai");oite(k);navigator.vibrate?.(30);
+  if(koma.some(x=>!x.hai)){narasu(shu==="kata"?"na_"+k.a.id:"koe_"+k.a.id);return}
+  pzD=true;dan[shu]++;const b=$("#ban"),a=k.a;$("#pazukoto").textContent=shu==="kata"&&koma.length>1?"できた！":a.na+"！";
+  setTimeout(()=>{if(pzD&&men==="pazuru")b.classList.add("dekita")},300);tobasu();
+  narasu(...(shu==="kata"?["na_"+a.id]:[]),"seikai",100,...(shu==="sha"?["na_"+a.id,100]:[]),"koe_"+a.id,900).then(ok=>{if(ok&&men==="pazuru"&&pzD)pazuru()});
+}
+/* 音が とちゅうで止まっても つぎへ すすめる */
+sawaru($("#ban"),e=>{if(pzD&&e.target.closest("#ban")&&!ima)pazuru()});
+const pazuHiraku=()=>{hiraku("pazuru");pazuru()};
+sawaru($("#b_pazuru"),pazuHiraku);
+sawaru($("#kirikae"),()=>{tomeru();shu=shu==="kata"?"sha":"kata";pazuru()});
+addEventListener("resize",()=>{if(men==="pazuru")haichi()});
+if(location.hash==="#pazuru")pazuHiraku();
 
 /* ---- おしまいタイマー（画面を見ている間だけ数える） ---- */
 let byou=0,ugoita=false;addEventListener("pointerdown",()=>ugoita=true,{once:true});
@@ -358,7 +450,7 @@ function rokuhyou(){const w=$("#roku");w.innerHTML="";D.forEach(a=>{const d=docu
 rokuhyou();
 let yonda=false;addEventListener("pointerdown",async()=>{if(yonda)return;yonda=true;okosu();
   for(const a of D)try{const ab=await tana("readonly",s=>s.get(a.id));if(ab&&!jibun[a.id]){jibun[a.id]=await toku(ab);rokuhyou()}}catch(e){break}
-  for(const k of["inai","baa","dare","seikai"])yomu(k).catch(()=>{})},{capture:true});
+  for(const k of["inai","baa","dare","seikai","doko"])yomu(k).catch(()=>{})},{capture:true});
 
 /* でどころ */
 const li=(h)=>{const l=document.createElement("li");l.innerHTML=h;$("#de").append(l)};
