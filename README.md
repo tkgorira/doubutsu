@@ -5,8 +5,8 @@
 - イラストをさわる → 本物の写真と名前の読み上げ
 - 写真をさわる → 鳴き声
 - 文字をさわる → 生態を読み上げ
-- いないいないばあ / だれのこえ？ / パズル（かたはめ・しゃしん）
-- おうちの人（長押し）: おしまいタイマー、音量、ママ・パパの声の録音（端末の中だけに保存）
+- いないいないばあ / だれのこえ？ / パズル（かたはめ・しゃしん） / おへんじ / ぽん！
+- おうちの人（長押し）: おしまいタイマー、音量、お子さんの名前、ママ・パパの声の録音（端末の中だけに保存）
 
 ## 素材の出どころ
 
@@ -36,5 +36,5 @@
 | はち | [Apis mellifera Western honey bee](https://commons.wikimedia.org/wiki/File:Apis_mellifera_Western_honey_bee.jpg) / Andreas Trepte / [CC BY-SA 2.5](https://creativecommons.org/licenses/by-sa/2.5) | [Bees in treetop](https://freesound.org/people/J.Zazvurek/sounds/73585/) / J.Zazvurek (freesound.org) / CC BY |
 
 - イラスト: [Fluent Emoji](https://github.com/microsoft/fluentui-emoji) © Microsoft Corporation（MIT License）
-- 読み上げ: VOICEVOX:春日部つむぎ
+- 読み上げ: VOICEVOX:春日部つむぎ、VOICEVOX:ずんだもん、VOICEVOX:四国めたん
 - 書体: Zen Maru Gothic（SIL OFL 1.1）
